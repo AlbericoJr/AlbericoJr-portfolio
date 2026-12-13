@@ -17,7 +17,7 @@ export default async function ProjectDetail({params}){
  <p className="text-sm font-semibold uppercase tracking-widest text-accent">{p.role}</p><h1 className="h2 mt-3">{p.title}</h1><p className="mt-5 max-w-3xl text-lg text-white/70">{p.description}</p>
  <div className="relative mt-10 flex h-[280px] items-center justify-center overflow-hidden rounded-2xl bg-[#27272c] sm:h-[460px]">{p.image?<Image src={p.image} alt={"Imagem do projeto "+p.title} fill sizes="(max-width:768px) 100vw,960px" className="object-contain"/>:<strong className="text-5xl text-accent">{p.title}</strong>}</div>
  <div className="mt-10 grid gap-6 md:grid-cols-2">
-  <section className="site-card p-6"><h2 className="text-xl font-semibold">Visão geral</h2><p className="mt-3 leading-relaxed text-white/70">Projeto classificado como {p.role.toLowerCase()}. Explore o repositório para conferir implementação, organização do código, documentação e evolução do trabalho.</p></section>
+  <section className="site-card p-6"><h2 className="text-xl font-semibold">Visão geral</h2><p className="mt-3 leading-relaxed text-white/70">{`Projeto classificado como ${p.role.toLowerCase()}.`} Explore o repositório para conferir implementação, organização do código, documentação e evolução do trabalho.</p></section>
   <section className="site-card p-6"><h2 className="text-xl font-semibold">Tecnologias utilizadas</h2><ul className="mt-4 flex flex-wrap gap-2">{p.stack.map(t=><li key={t} className="rounded-lg border border-white/15 px-3 py-2 text-sm">{t}</li>)}</ul></section>
  </div>
  {study&&<section aria-label="Estudo de caso" className="mt-8 grid gap-6 md:grid-cols-2">
