@@ -7,7 +7,8 @@ const nextConfig = {
       {source:"/work/vice-city-after-hours",destination:"/work/vice-city",permanent:true},
       {source:"/blog/inteligencia-artificial-ciberseguranca-novas-fronteiras-tecnologia",destination:"/blog/inteligencia-artificial-ciberseguranca-tecnologia",permanent:true},
       {source:"/blog/radar-tech-ia-futuro-mundo",destination:"/blog/ia-ciberseguranca-inovacoes-tecnologia",permanent:true},
-      {source:"/feed.xml",destination:"/blog/rss.xml",permanent:true}
+      {source:"/feed.xml",destination:"/blog/rss.xml",permanent:true},
+      {source:"/work/karla-design",destination:"/work",permanent:true}
     ];
   },
   async headers() {
