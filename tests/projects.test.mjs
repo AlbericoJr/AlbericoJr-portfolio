@@ -34,3 +34,11 @@ test("Finanças AI substitui Zingen com os links e imagem corretos",()=>{
  assert.equal(p.image,"/assets/work/financas-ai.png")
  assert.equal(projects.some(p=>p.slug==="zingen"),false)
 })
+
+test("Matcha está no portfólio com os links corretos",()=>{
+ const p=projects.find(p=>p.slug==="matcha")
+ assert.ok(p)
+ assert.equal(p.title,"Matcha")
+ assert.equal(p.github,"https://github.com/AlbericoJr/matcha")
+ assert.equal(p.live,"https://matcha-flame.vercel.app")
+})

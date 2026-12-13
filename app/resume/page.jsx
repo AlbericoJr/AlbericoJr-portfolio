@@ -154,7 +154,7 @@ export default function Resume() {
         </p>
         <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-white/65">
           <span>Recife/PE</span>
-          <a className="transition-colors hover:text-accent" href="tel:+5581985011100">
+          <a className="transition-colors hover:text-accent" href="https://wa.me/5581985011100" target="_blank" rel="noopener noreferrer">
             (81) 98501-1100 (WhatsApp)
           </a>
           <a className="transition-colors hover:text-accent" href="mailto:alberico14@live.com">
