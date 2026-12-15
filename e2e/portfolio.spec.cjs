@@ -2,7 +2,7 @@ const {test, expect} = require("@playwright/test")
 const pages=[
  {url:"/",title:/Albérico Júnior/i},
  {url:"/services",title:/Serviços e soluções/i},
- {url:"/resume",title:/Experiência, formação e competências/i},
+ {url:"/resume",title:/Albérico José de Albuquerque Junior/i},
  {url:"/work",title:/Projetos e experiências/i},
  {url:"/contact",title:/Vamos criar algo juntos/i},
  {url:"/work/vice-city",title:/Vice City After Hours/i}
