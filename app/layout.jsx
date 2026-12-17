@@ -18,9 +18,9 @@ export const metadata = {
     url: website,
     locale: "pt_BR",
     type: "website",
-    images: [{ url: "/assets/albericojr.png", width: 600, height: 600, alt: "Albérico Júnior" }],
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Albérico Júnior — Desenvolvedor Front-end & Mobile" }],
   },
-  twitter: { card: "summary_large_image" },
+  twitter: { card: "summary_large_image", images: ["/og-image.jpg"] },
   robots: { index: true, follow: true },
 }
 
