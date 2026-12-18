@@ -14,7 +14,7 @@ export const metadata = {
   description: "Desenvolvedor Front-end e Mobile. Projetos com React, Next.js, TypeScript e React Native. Conheça meu portfólio e entre em contato.",
   openGraph: {
     title: "Albérico Júnior | Desenvolvedor Front-end & Mobile",
-    description: "Interfaces web, aplicações mobile e projetos reais em React, Next.js e React Native.",
+    description: "Interfaces web, aplicações mobile e projetos reais em React, Next.js, TypeScript e React Native, com foco em UI/UX e código limpo.",
     url: website,
     locale: "pt_BR",
     type: "website",
