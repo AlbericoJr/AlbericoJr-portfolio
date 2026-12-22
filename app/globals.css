@@ -1,6 +1,87 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@plugin 'tailwindcss-animate';
+
+@custom-variant dark (&:is(.dark *));
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 15px;
+}
+
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 960px;
+  --breakpoint-xl: 1200px;
+
+  --font-*: initial;
+  --font-primary: var(--font-jetbrainsMono);
+
+  --color-primary: #1c1c22;
+
+  --color-accent: #00ff99;
+  --color-accent-hover: #00e187;
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
+@utility site-shell {
+  @apply container mx-auto px-4 sm:px-6;
+}
+
+@utility section-heading {
+  @apply text-3xl sm:text-4xl font-bold tracking-tight;
+}
+
+@utility site-card {
+  @apply rounded-2xl border border-white/10 bg-[#27272c] transition-colors hover:border-accent/40;
+}
+
+@utility site-link {
+  @apply inline-flex items-center justify-center rounded-xl bg-accent px-6 py-3 font-semibold text-primary transition-all hover:bg-accent-hover hover:-translate-y-0.5;
+}
+
+@utility skip-link {
+  @apply sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-100 focus:rounded-md focus:bg-accent focus:px-4 focus:py-3 focus:text-primary;
+}
 
 @layer base {
   :root { color-scheme: dark; }
@@ -13,13 +94,6 @@
   .text-outline-hover { -webkit-text-stroke: 1px #00ff99; }
   :focus-visible { outline: 2px solid #00ff99; outline-offset: 4px; }
   ::selection { background: #00ff99; color: #1c1c22; }
-}
-@layer components {
-  .site-shell { @apply container mx-auto px-4 sm:px-6; }
-  .section-heading { @apply text-3xl sm:text-4xl font-bold tracking-tight; }
-  .site-card { @apply rounded-2xl border border-white/10 bg-[#27272c] transition-colors hover:border-accent/40; }
-  .site-link { @apply inline-flex items-center justify-center rounded-xl bg-accent px-6 py-3 font-semibold text-primary transition-all hover:bg-accent-hover hover:-translate-y-0.5; }
-  .skip-link { @apply sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-md focus:bg-accent focus:px-4 focus:py-3 focus:text-primary; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
