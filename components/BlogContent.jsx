@@ -1,11 +1,11 @@
 import BlogCode from "./BlogCode";
 import BlogArticleImage from "./BlogArticleImage";
-export function RichText({items=[]}){return items.map((item,i)=>{let node=item.text;if(item.code)node=<code className="rounded bg-black/30 px-1 text-accent">{node}</code>;if(item.bold)node=<strong>{node}</strong>;if(item.italic)node=<em>{node}</em>;if(item.underline)node=<u>{node}</u>;if(item.strikethrough)node=<s>{node}</s>;if(item.href)node=<a href={item.href} target="_blank" rel="noopener noreferrer" className="break-words text-accent underline">{node}</a>;return <span key={i}>{node}</span>})}
+export function RichText({items=[]}){return items.map((item,i)=>{let node=item.text;if(item.code)node=<code className="rounded-sm bg-black/30 px-1 text-accent">{node}</code>;if(item.bold)node=<strong>{node}</strong>;if(item.italic)node=<em>{node}</em>;if(item.underline)node=<u>{node}</u>;if(item.strikethrough)node=<s>{node}</s>;if(item.href)node=<a href={item.href} target="_blank" rel="noopener noreferrer" className="wrap-break-word text-accent underline">{node}</a>;return <span key={i}>{node}</span>})}
 export function headings(blocks=[]){return blocks.flatMap(b=>[...(/^heading_[123]$/.test(b.type)?[{id:b.id,text:b.text.map(t=>t.text).join("")}]:[]),...headings(b.children)])}
 function Block({b}){const text=<RichText items={b.text}/>,children=b.children?.length?<BlogContent blocks={b.children}/>:null;switch(b.type){
 case "heading_1":case "heading_2":return <><h2 id={b.id} className="h3 mt-8 scroll-mt-8">{text}</h2>{children}</>;
 case "heading_3":return <><h3 id={b.id} className="mt-6 scroll-mt-8 text-lg font-semibold">{text}</h3>{children}</>;
-case "paragraph":return <><p className="whitespace-pre-wrap break-words">{text}</p>{children}</>;
+case "paragraph":return <><p className="whitespace-pre-wrap wrap-break-word">{text}</p>{children}</>;
 case "quote":return <blockquote className="border-l-4 border-accent pl-4 italic">{text}{children}</blockquote>;
 case "callout":return <aside className="site-card p-4">{text}{children}</aside>;
 case "toggle":return <details className="site-card p-4"><summary className="cursor-pointer">{text}</summary>{children}</details>;
