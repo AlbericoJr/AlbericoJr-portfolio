@@ -42,3 +42,11 @@ test("Matcha está no portfólio com os links corretos",()=>{
  assert.equal(p.github,"https://github.com/AlbericoJr/matcha")
  assert.equal(p.live,"https://matcha-flame.vercel.app")
 })
+
+test("Coca-Cola está no portfólio com os links corretos",()=>{
+ const p=projects.find(p=>p.slug==="coca-cola")
+ assert.ok(p)
+ assert.equal(p.title,"Coca-Cola")
+ assert.equal(p.github,"https://github.com/AlbericoJr/Coca-Cola")
+ assert.equal(p.live,"https://landing-page-coca-cola-swart.vercel.app/")
+})
