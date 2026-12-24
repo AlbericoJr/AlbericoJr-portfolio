@@ -76,7 +76,7 @@
 }
 
 @utility site-link {
-  @apply inline-flex items-center justify-center rounded-xl bg-accent px-6 py-3 font-semibold text-primary transition-all hover:bg-accent-hover hover:-translate-y-0.5;
+  @apply inline-flex items-center justify-center rounded-xl bg-accent px-6 py-3 font-semibold text-primary transition-[background-color,transform] hover:bg-accent-hover hover:-translate-y-0.5;
 }
 
 @utility skip-link {

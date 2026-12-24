@@ -6,14 +6,14 @@ import {caseStudies} from "@/lib/case-studies.mjs"
 import {FiArrowUpRight,FiGithub,FiArrowLeft} from "react-icons/fi"
 
 export function generateStaticParams(){return projects.map(project=>({slug:project.slug}))}
-export async function generateMetadata({params}){const {slug}=await params;const p=projects.find(item=>item.slug===slug);return p?{title:p.title,description:p.description,alternates:{canonical:"/work/"+slug}}:{title:"Projeto não encontrado"}}
+export async function generateMetadata({params}){const {slug}=await params;const p=projects.find(item=>item.slug===slug);return p?{title:p.title,description:p.description,alternates:{canonical:"/work/"+slug},openGraph:{title:p.title+" | Albérico Júnior",description:p.description,url:"/work/"+slug,locale:"pt_BR",type:"website",images:[{url:p.image||"/og-image.jpg",alt:"Imagem do projeto "+p.title}]},twitter:{card:"summary_large_image",title:p.title+" | Albérico Júnior",description:p.description,images:[p.image||"/og-image.jpg"]}}:{title:"Projeto não encontrado"}}
 export default async function ProjectDetail({params}){
  const {slug}=await params
  const p=projects.find(item=>item.slug===slug)
  if(!p)notFound()
  const study=caseStudies[p.slug]
  return <main id="conteudo" className="site-shell max-w-5xl py-14 sm:py-20">
- <Link prefetch={false} href="/work" className="mb-8 inline-flex items-center gap-2 text-sm text-accent hover:underline"><FiArrowLeft aria-hidden="true"/> Voltar aos projetos</Link>
+ <Link href="/work" className="mb-8 inline-flex min-h-6 items-center gap-2 py-1 text-sm text-accent hover:underline"><FiArrowLeft aria-hidden="true"/> Voltar aos projetos</Link>
  <p className="text-sm font-semibold uppercase tracking-widest text-accent">{p.role}</p><h1 className="h2 mt-3">{p.title}</h1><p className="mt-5 max-w-3xl text-lg text-white/70">{p.description}</p>
  <div className="relative mt-10 flex h-[280px] items-center justify-center overflow-hidden rounded-2xl bg-[#27272c] sm:h-[460px]">{p.image?<Image src={p.image} alt={"Imagem do projeto "+p.title} fill sizes="(max-width:768px) 100vw,960px" className="object-contain"/>:<strong className="text-5xl text-accent">{p.title}</strong>}</div>
  <div className="mt-10 grid gap-6 md:grid-cols-2">

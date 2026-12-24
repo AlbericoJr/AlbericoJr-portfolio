@@ -60,3 +60,7 @@ test("falha transitória de rede permite nova tentativa",async t=>{
  try{assert.equal((await getPosts()).length,1);assert.equal(attempts,2);}
  finally{for(const [key,value] of [["NOTION_TOKEN",oldToken],["NOTION_DATA_SOURCE_ID",oldId]]){if(value===undefined)delete process.env[key];else process.env[key]=value;}}
 });
+
+test("slug com erro de digitação é publicado com a grafia corrigida",()=>{
+ assert.equal(parseRow(row({Slug:{rich_text:rt("ia-ciberseguraca-tranformacoes-tecnologia")}}),"2020-01-01").slug,"ia-ciberseguranca-transformacoes-tecnologia");
+});
