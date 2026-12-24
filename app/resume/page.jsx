@@ -11,10 +11,20 @@ import {
 } from "react-icons/fi"
 
 export const metadata = {
-  title: "Currículo | Experiência, formação e competências",
+  title: { absolute: "Currículo | Experiência, formação e competências" },
   description:
     "Conheça a experiência profissional, formação acadêmica, projetos e competências de Albérico José de Albuquerque Junior.",
   alternates: { canonical: "/resume" },
+  openGraph: {
+    title: "Currículo | Albérico Júnior",
+    description:
+      "Experiência profissional, formação acadêmica, projetos e competências de Albérico Júnior, desenvolvedor Front-end e Mobile em Recife/PE.",
+    url: "/resume",
+    locale: "pt_BR",
+    type: "profile",
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Albérico Júnior — Desenvolvedor Front-end & Mobile" }],
+  },
+  twitter: { card: "summary_large_image", title: "Currículo | Albérico Júnior", images: ["/og-image.jpg"] },
 }
 
 const experience = [
@@ -53,7 +63,7 @@ const education = [
   {
     institution: "UNIFG",
     course: "Bacharelado em Sistemas de Informação",
-    period: "Concluído em 2026",
+    period: "Cursando — conclusão prevista para 2027",
   },
   {
     institution: "Secretaria de Educação de Pernambuco",
@@ -154,10 +164,10 @@ export default function Resume() {
         </p>
         <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-white/65">
           <span>Recife/PE</span>
-          <a className="transition-colors hover:text-accent" href="https://wa.me/5581985011100" target="_blank" rel="noopener noreferrer">
+          <a className="inline-flex min-h-6 items-center py-1 transition-colors hover:text-accent" href="https://wa.me/5581985011100" target="_blank" rel="noopener noreferrer">
             (81) 98501-1100 (WhatsApp)
           </a>
-          <a className="transition-colors hover:text-accent" href="mailto:alberico14@live.com">
+          <a className="inline-flex min-h-6 items-center py-1 transition-colors hover:text-accent" href="mailto:alberico14@live.com">
             alberico14@live.com
           </a>
         </div>
@@ -257,7 +267,7 @@ export default function Resume() {
                   href={project.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 font-semibold text-white/80 transition-colors hover:text-accent"
+                  className="inline-flex min-h-6 items-center gap-2 py-1 font-semibold text-white/80 transition-colors hover:text-accent"
                 >
                   Código <FiExternalLink aria-hidden="true" />
                 </a>
@@ -266,7 +276,7 @@ export default function Resume() {
                     href={project.live}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 font-semibold text-white/80 transition-colors hover:text-accent"
+                    className="inline-flex min-h-6 items-center gap-2 py-1 font-semibold text-white/80 transition-colors hover:text-accent"
                   >
                     Demonstração <FiArrowUpRight aria-hidden="true" />
                   </a>
@@ -281,7 +291,7 @@ export default function Resume() {
             href="https://github.com/AlbericoJr"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-accent underline underline-offset-4 hover:text-white"
+            className="inline-flex min-h-6 items-center py-1 text-accent underline underline-offset-4 hover:text-white"
           >
             GitHub
           </a>{" "}
@@ -342,11 +352,10 @@ export default function Resume() {
       </div>
 
       <div className="mt-14 flex flex-wrap gap-3">
-        <Link prefetch={false} href="/work" className="site-link">
+        <Link href="/work" className="site-link">
           Conhecer todos os projetos <FiArrowUpRight aria-hidden="true" />
         </Link>
         <Link
-          prefetch={false}
           href="/contact"
           className="inline-flex items-center rounded-xl border border-white/25 px-6 py-3 transition-colors hover:border-accent hover:text-accent"
         >

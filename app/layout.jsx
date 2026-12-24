@@ -8,6 +8,27 @@ import StairTransition from "@/components/StairTransition"
 const font = JetBrains_Mono({ subsets: ["latin"], display: "swap", variable: "--font-jetbrainsMono" })
 const website = "https://albericojr-portfolio-xi.vercel.app"
 
+export const viewport = { themeColor: "#1c1c22" }
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  mainEntity: {
+    "@type": "Person",
+    name: "Albérico Júnior",
+    jobTitle: "Desenvolvedor Front-end & Mobile",
+    url: website,
+    image: website + "/og-image.jpg",
+    address: { "@type": "PostalAddress", addressLocality: "Recife", addressRegion: "PE", addressCountry: "BR" },
+    knowsAbout: ["React", "Next.js", "TypeScript", "React Native", "UI/UX"],
+    sameAs: [
+      "https://github.com/AlbericoJr",
+      "https://www.linkedin.com/in/alberico-junior/",
+      "https://dev.to/albericojr",
+    ],
+  },
+}
+
 export const metadata = {
   metadataBase: new URL(website),
   title: { default: "Albérico Júnior | Desenvolvedor Front-end & Mobile", template: "%s | Albérico Júnior" },
@@ -26,6 +47,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return <html lang="pt-BR"><body className={font.variable}>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
     <a href="#conteudo" className="skip-link">Pular para o conteúdo</a>
     <Header />
     <StairTransition />
