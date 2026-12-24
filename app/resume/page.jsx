@@ -82,6 +82,16 @@ const skills = [
     category: "Front-End",
     items: ["React", "Next.js", "JavaScript", "TypeScript", "HTML", "CSS", "Tailwind CSS", "Bootstrap"],
   },
+  {
+    category: "Inteligência Artificial",
+    items: [
+      "IA generativa",
+      "LLMs (arquiteturas e treinamento)",
+      "Agentes de IA",
+      "Engenharia de prompt",
+      "React com IA",
+    ],
+  },
   { category: "Mobile", items: ["React Native"] },
   { category: "Back-End e Dados", items: ["Node.js", "API REST", "SQL", "MongoDB"] },
   { category: "Design", items: ["Figma", "UX/UI Design", "Design Responsivo"] },
@@ -122,17 +132,16 @@ const projects = [
 ]
 
 const courses = [
+  "Santander 2026 – AI React Front-end · DIO · 2026",
+  "Projeto Final: Solução Inteligente com Agentes de IA · DIO · 2026",
+  "Educador Financeiro Inteligente com React e IA Generativa · DIO · 2026",
+  "Arquiteturas e Estruturas de LLMs · DIO · 2026",
+  "Processos de Treinamento de LLMs · DIO · 2026",
+  "Fundamentos da IA Moderna: ML, LLMs, IA Generativa e Agentes · DIO · 2026",
+  "Dev com IA: Fundamentos de IA Generativa · Rocketseat · 2026",
+  "Engenharia de Prompt · Rocketseat · 2026",
   "Inteligência Artificial e Computacional · FIAP · 2025",
   "Engenharia de Software · FIAP · 2025",
-  "React Native · Rocketseat · 2025",
-  "Leadership Communication · FIAP · 2025",
-  "Node.js e Terminal · Alura · 2024",
-  "Tailwind CSS · Alura · 2024",
-  "AWS Cloud Fundamentals · Escola da Nuvem · 2023",
-  "React · Udemy · 2023",
-  "Git e GitHub · OnBitCode · 2023",
-  "UI/UX · Felipe Santana · 2022",
-  "HTML e CSS · Origamid · 2022",
 ]
 
 const softSkills = [
@@ -334,6 +343,10 @@ export default function Resume() {
               </li>
             ))}
           </ul>
+          <p className="mt-4 text-sm leading-6 text-white/60">
+            Mais de 200 certificados concluídos na DIO e na Rocketseat; acima, os mais relevantes
+            para desenvolvimento com IA.
+          </p>
         </section>
 
         <section aria-labelledby="soft-skills-title">
