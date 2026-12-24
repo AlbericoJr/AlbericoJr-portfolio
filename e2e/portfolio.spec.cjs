@@ -1,4 +1,5 @@
 const {test, expect} = require("@playwright/test")
+// Seletores por nome acessível devem acompanhar o texto visível (WCAG label-in-name).
 const pages=[
  {url:"/",title:/Albérico Júnior/i},
  {url:"/services",title:/Serviços e soluções/i},
