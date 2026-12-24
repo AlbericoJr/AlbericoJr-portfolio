@@ -1,4 +1,16 @@
 const {test, expect} = require("@playwright/test")
+// Seletores por nome acessível devem acompanhar o texto visível (WCAG label-in-name).
+// O WebKit reporta como pageerror o prefetch RSC (?_rsc=) que a navegação cancela:
+// "Fetch API cannot load <mesma origem> due to access control checks" (bug 282506 do
+// WebKit; Chromium/Firefox não reportam). É ruído do motor, não erro da página —
+// filtramos só esse padrão, só na origem do servidor de teste; qualquer outro erro,
+// inclusive cross-origin, continua falhando o teste.
+const webkitPrefetchCancelado=/^Fetch API cannot load http:\/\/127\.0\.0\.1:3000\/\S*[?&]_rsc=\S* due to access control checks\.?$/
+const coletarErros=(page)=>{
+ const errors=[]
+ page.on("pageerror",e=>{if(!webkitPrefetchCancelado.test(e.message))errors.push(e.message)})
+ return errors
+}
 const pages=[
  {url:"/",title:/Albérico Júnior/i},
  {url:"/services",title:/Serviços e soluções/i},
@@ -8,8 +20,7 @@ const pages=[
  {url:"/work/vice-city",title:/Vice City After Hours/i}
 ]
 test("rotas, headings, idioma, viewport e screenshots",async({page},testInfo)=>{
- const errors=[]
- page.on("pageerror",e=>errors.push(e.message))
+ const errors=coletarErros(page)
  for(const p of pages){
   const resp=await page.goto(p.url,{waitUntil:"domcontentloaded"})
   expect(resp.status(),p.url).toBeLessThan(400)
@@ -29,7 +40,7 @@ test("filtros e páginas de detalhes dos projetos",async({page})=>{
  await expect(page.getByRole("heading",{name:"Nova"})).toHaveCount(0)
  await page.getByRole("button",{name:"Web",exact:true}).click()
  await expect(page.getByRole("heading",{name:"Vice City After Hours"})).toBeVisible()
- await page.getByRole("link",{name:/Ver detalhes do projeto Vice City After Hours/}).click()
+ await page.getByRole("link",{name:/Detalhes do projeto Vice City After Hours/}).click()
  await expect(page).toHaveURL(/\/work\/vice-city$/)
  await expect(page.getByRole("link",{name:/Ver código-fonte/})).toHaveAttribute("href","https://github.com/AlbericoJr/Vice-city")
  await expect(page.getByRole("link",{name:/Abrir demonstração/})).toHaveAttribute("href","https://albericojr.github.io/Vice-city/")
@@ -80,7 +91,7 @@ test("navegação mobile fecha corretamente",async({page,isMobile})=>{
 })
 
 test("DevBlog: navegação, pesquisa, filtros e RSS",async({page,request})=>{
- const errors=[];page.on("pageerror",e=>errors.push(e.message));
+ const errors=coletarErros(page);
  await page.goto("/");
  await page.getByRole("link",{name:"Ler artigos",exact:true}).click();
  await expect(page).toHaveURL(/\/blog$/);
@@ -109,7 +120,7 @@ test("Finanças AI aparece no catálogo web e abre seus detalhes",async({page})=
  await expect(page.getByRole("heading",{name:/Zingen/})).toHaveCount(0)
  await page.getByRole("button",{name:"Web",exact:true}).click()
  await expect(page.getByRole("heading",{name:"Finanças AI",exact:true})).toBeVisible()
- await page.getByRole("link",{name:"Ver detalhes do projeto Finanças AI",exact:true}).click()
+ await page.getByRole("link",{name:"Detalhes do projeto Finanças AI",exact:true}).click()
  await expect(page).toHaveURL(/\/work\/financas-ai$/)
  await expect(page.getByRole("heading",{level:1})).toHaveText("Finanças AI")
  await expect(page.getByRole("link",{name:/Ver código-fonte/})).toHaveAttribute("href","https://github.com/AlbericoJr/financas-ai")
