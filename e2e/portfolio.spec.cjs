@@ -1,5 +1,16 @@
 const {test, expect} = require("@playwright/test")
 // Seletores por nome acessível devem acompanhar o texto visível (WCAG label-in-name).
+// O WebKit reporta como pageerror o prefetch RSC (?_rsc=) que a navegação cancela:
+// "Fetch API cannot load <mesma origem> due to access control checks" (bug 282506 do
+// WebKit; Chromium/Firefox não reportam). É ruído do motor, não erro da página —
+// filtramos só esse padrão, só na origem do servidor de teste; qualquer outro erro,
+// inclusive cross-origin, continua falhando o teste.
+const webkitPrefetchCancelado=/^Fetch API cannot load http:\/\/127\.0\.0\.1:3000\/\S*[?&]_rsc=\S* due to access control checks\.?$/
+const coletarErros=(page)=>{
+ const errors=[]
+ page.on("pageerror",e=>{if(!webkitPrefetchCancelado.test(e.message))errors.push(e.message)})
+ return errors
+}
 const pages=[
  {url:"/",title:/Albérico Júnior/i},
  {url:"/services",title:/Serviços e soluções/i},
@@ -9,8 +20,7 @@ const pages=[
  {url:"/work/vice-city",title:/Vice City After Hours/i}
 ]
 test("rotas, headings, idioma, viewport e screenshots",async({page},testInfo)=>{
- const errors=[]
- page.on("pageerror",e=>errors.push(e.message))
+ const errors=coletarErros(page)
  for(const p of pages){
   const resp=await page.goto(p.url,{waitUntil:"domcontentloaded"})
   expect(resp.status(),p.url).toBeLessThan(400)
@@ -81,7 +91,7 @@ test("navegação mobile fecha corretamente",async({page,isMobile})=>{
 })
 
 test("DevBlog: navegação, pesquisa, filtros e RSS",async({page,request})=>{
- const errors=[];page.on("pageerror",e=>errors.push(e.message));
+ const errors=coletarErros(page);
  await page.goto("/");
  await page.getByRole("link",{name:"Ler artigos",exact:true}).click();
  await expect(page).toHaveURL(/\/blog$/);
